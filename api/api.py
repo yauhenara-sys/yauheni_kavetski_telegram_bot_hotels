@@ -1,26 +1,25 @@
-import requests
-import os
+from config_data import config
+from amadeus import Client, ResponseError
 
-API_KEY = os.getenv("API_KEY")
-BASE_URL = os.getenv("BASE_URL")
 
-# def get_data(endpoint, params=None):
-#     headers = {
-#         "X-RapidAPI-Key": API_KEY,
-#         "X-RapidAPI-Host": "booking-com15.p.rapidapi.com"
-#     }
-#     url = f"{BASE_URL}/{endpoint}"
-#     response = requests.get(url, headers=headers, params=params)
-#     response.raise_for_status()
-#     return response.json()
+api_key = config.API_KEY
+api_secret = config.API_SECRET
+token_url = config.TOKEN_URL
 
-def search_destination(query):
-    url = f"{BASE_URL}/api/v1/hotels/searchDestination"
-    headers = {
-        "X-RapidAPI-Key": API_KEY,
-        "X-RapidAPI-Host": "booking-com15.p.rapidapi.com"
-    }
-    params = {"query": query}
-    response = requests.get(url, headers=headers, params=params)
-    response.raise_for_status()
-    return response.json()
+
+
+
+
+amadeus = Client(
+        client_id=config.API_KEY,
+        client_secret=config.API_SECRET,
+        hostname='production'
+    )
+
+
+hotellist = amadeus.reference_data.locations
+hotelsearch = amadeus.shopping.hotel_offers_search
+hotelrating = amadeus.e_reputation.hotel_sentiments
+hotelorder = amadeus.booking.hotel_orders
+citylocation = amadeus.reference_data.locations.cities
+amadeus = amadeus

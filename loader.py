@@ -1,19 +1,18 @@
-from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
 from config_data import config
-import sqlite3
-import os
 import telebot
-from dotenv import load_dotenv
+from telebot.storage import StateMemoryStorage
+from telebot import custom_filters
+
+
+state_storage = StateMemoryStorage()
+bot = telebot.TeleBot(config.FATHERS_TOKEN, state_storage=state_storage)
+bot.add_custom_filter(custom_filters.StateFilter(bot))
+
+bot.set_my_commands([telebot.types.BotCommand(*cmd) for cmd in config.DEFAULT_COMMANDS])
+
+api_key = config.API_KEY
+api_secret = config.API_SECRET
+token_url = config.TOKEN_URL
 
 
 
-
-dotenv_path = os.path.join(os.path.dirname(__file__), '.env')
-
-if os.path.exists(dotenv_path):
-    load_dotenv(dotenv_path)
-
-TOKEN = os.getenv('TOKEN')
-DATABASE_URL = os.getenv('DATABASE_URL')
-
-bot = telebot.TeleBot(TOKEN)
